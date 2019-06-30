@@ -1,1 +1,1 @@
-### rqt_graph
+![](https://github.com/RoboHubEindhoven/suii_control/blob/master/rqt_graph.png)
