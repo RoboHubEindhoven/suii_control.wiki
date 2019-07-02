@@ -4,11 +4,12 @@
 
 ## Mission Planner Comm
 
-This component describes all the data-types and custom messages used to create custom missions. This component  is python and C++ compatible. Click [here](https://github.com/RoboHubEindhoven/mission_planner_comm) for more info on this component.
+This component describes all the data-types and custom messages used to create custom missions. This component  is python and C++ compatible. Click [here](https://github.com/RoboHubEindhoven/mission_planner_comm) for more information on this component.
 
 ## Robot Mission Station
 
-This  component contains the graphical user interface that can be used to monitor missions (current status of the robot and task in execution), create a custom mission (independent from the RoboCup@Work referee box) and configure missions for example way-point and robot arm position registeration. Click [here](https://github.com/RoboHubEindhoven/robomis/wiki)
+This  component contains the graphical user interface that can be used to monitor missions (current status of the robot and task in execution), create a custom mission (independent from the RoboCup@Work referee box) and configure missions for example way-point and robot arm position registration. Click [here](https://github.com/RoboHubEindhoven/robomis/wiki) for more information on this component.
+
 
 ## Referee Box Client (RefBoxClient)
 
