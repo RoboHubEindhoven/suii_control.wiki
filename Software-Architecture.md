@@ -32,3 +32,20 @@ These two packages are Suii’s main packages used for navigation and localizati
 ## Robotic Arm
 
 This component controls the UR3 robotic arm. It receives a pick, place, scan or drive task from the Object manipulator and move the arm to the respective positions. To interface ROS with the UR3, the ur_modern_driver package is used. With this package it is possible to use URScript, wich is more stable for the UR3 than MoveIT. We tried to implement MoveIT as motion planner, but we found out that sometimes the robot was making strange movements. So, we decided to use URScript which is way more stable. With URScript it’s possible to send commands directly to the UR3 itself. In this way the control is done at the input and the motion planner inside the UR3 itself is used, which didn’t led to the strange behaviour that we had with MoveIT. The major downside of using URScript is that the arm is not aware of its environment. With MoveIT it’s possible to do collision detection. To be sure that the UR3 won’t hit anything several measures have been taken. Such as setting joint limits in the UR3 itself and adding waypoints when the UR3 has to pick/place on top of Suii, so it won’t hit the base of the robot. Click [here](https://github.com/RoboHubEindhoven/suii_manipulation/wiki) for more information on this component.
+
+# Suii Control Software Architecture
+
+![](https://github.com/RoboHubEindhoven/suii_control/blob/master/package_dependencies.png)
+
+The package’s contents:
+1. **suii_protocol**
+- All the enums (which ID’s corresponds with what)
+- Generate dictionaries for the enums + for the locations with instance IDs
+2. **suii_mux_manager_comm**
+- Our defined classes to share between Task Manager and Mux 
+- YAML handler (because it is also shared)
+3. **suii_task_manager**
+- Converter to convert RefBox ROS msg to our own classes (the ones in suii_mux_manager_comm)
+- TaskManager: optimizes and organizes task lists
+4. **suii_task_executor** 
+- TaskExecutor: makes service calls to other components to execute the tasks
