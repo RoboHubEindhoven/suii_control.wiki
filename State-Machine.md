@@ -14,7 +14,7 @@ sample text
 
 ## Global State Machine
 
-![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_global_state_mschine.png)
+![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_global_state_mschine_v2.png)
 
 ## Task Executor State Machine
 
