@@ -6,13 +6,15 @@ This is a custom state machine library, that can be use in any python program th
 
 ### State
 
-sample text
+The state is basically an interface that defines methods to be implemented by the user state class for example (look and the ExampleState in the diagram above)
 
 ### State Machine
 
-sample text
+The state machine comprises the business logic to switch states and transition. It also provides the functionality of adding new states and their transition. 
 
 ### Transition
+
+The transition class holds the information related to a state, the state machine has to switch to.
 
 ## Global State Machine
 
@@ -36,9 +38,3 @@ The task execution state machine handles the sequential execution process. This 
 | Task Execution State  | Execute the selected task from the list of task. Execution is done by calling the navigation manager component to execute a navigation task or object manipulation component to execute a manipulation task.  |
 | Error State  | Handle error occurred while executing a task  |
 | Emergency State  | Stop all operation when the e-stop button is pressed.  |
-
-
-| Transition name  | Description |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
