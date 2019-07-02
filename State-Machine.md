@@ -1,4 +1,4 @@
-## Zink Smachine
+## Zinki Smachine
 
 This is a custom state machine library, that can be use in any python program that needs a state machine.
 
