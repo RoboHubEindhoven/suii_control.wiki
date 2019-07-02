@@ -10,7 +10,6 @@ This component describes all the data-types and custom messages used to create c
 
 This  component contains the graphical user interface that can be used to monitor missions (current status of the robot and task in execution), create a custom mission (independent from the RoboCup@Work referee box) and configure missions for example way-point and robot arm position registration. Click [here](https://github.com/RoboHubEindhoven/robomis/wiki) for more information on this component.
 
-
 ## Referee Box Client (RefBoxClient)
 
 This component receives tasks from the  RoboCup@Work referee box via UDP and builds a ROS task list message. It publishes this message to the task manager.
@@ -23,3 +22,9 @@ This component receives a list of task from the Task manager and execute them ac
 
 ## Object Manipulation
 This component receive a single task from the Task Executor component. It calls the robotic arm component when the task is a pick, place or drive task. It calls the Vision component when that task is a pick task. It evaluates the object to be picked with the objects, the vision component detects. It also handles other activities like moving the robotic arm so the vision component can find objects not found yet and finding which object basket on the robot is empty. 
+
+
+## Navigation
+The Navigation component is based on the ROS navigation stack. Several packages were used such as teb_local_planner and amcl. The teb_local_planner package is the trajectory planner. “This package implements an online optimal local trajectory planner for navigation and control of mobile robots as a plug-in for the ROS navigation package. The underlying method called Timed Elastic Band locally optimizes the robot's trajectory with respect to trajectory execution time, separation from obstacles and compliance with kinodynamic constraints at runtime.” [1]
+Amcl is used for localization of the robot with the help of the LIDAR’s. “amcl is a probabilistic localization system for a robot moving in 2D. It implements the adaptive (or KLD-sampling) Monte Carlo localization approach, which uses a particle filter to track the pose of a robot against a known map.“[2]
+These two packages are Suii’s main packages used for navigation and localization. Click [here](https://github.com/RoboHubEindhoven/suii/wiki) for more information on this component.
