@@ -1,5 +1,7 @@
 ## Zink Smachine
 
+This is a custom state machine library, that can be use in any python program that needs a state machine.
+
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/zinki_smachine_cd.png)
 
 ### State
@@ -14,9 +16,15 @@ sample text
 
 ## Global State Machine
 
+The global state machine shows how tasks are being executed. It was designed in such a way that it can handle 3 test scenarios; Basic Navigation Test (BNT), Basic Manipulation Test (BMT), Basic Transportation Test (BTT) and Precision Placement Test (PPT). For the BNT, manipulation techniques are not needed. The Navigation is also use to move to the service areas for manipulation and transportation. If navigation fails, a recovery system is initiated. The current goal is skipped when the robot fails to locate itself on the map after time-out or due to navigation failure.<br>
+The only difference between the BMT, BTT and PPT tasks is the source and destination service area. The BMT is basically a BTT, in which only one source and one destination table are used and the PPT is a BMT in which the objects have to be inserted in to a speciﬁc hole instead of anywhere on the table. <br>
+The goal of the state machine is to move to the source service area that comprises the most objects to be picked up. Then perform a scan motion along the service area, while looking for any object that we need. The robot continues to the next service area If it ﬁnds nothing. When all objects per table (at most 3 objects) is found, the robot picks the object and moves to the  destination service area speciﬁed for this object. If it is a BMT or BTT, the robot starts placing the objects on the destination service area. On the other hand, If it is a PPT, the robot first scan and detect the object hole on the service area before placing the object into the hole.
+
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_global_state_mschine_v2.png)
 
 ## Task Executor State Machine
+
+The task execution state machine handles the sequential execution process. This state machine is based on the custom state machine called zinki_smachine. 
 
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_task_executor_sm.draw.o.png)
 
