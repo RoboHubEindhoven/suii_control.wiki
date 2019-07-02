@@ -12,7 +12,7 @@ sample text
 
 ### Transition
 
-sample text
+## Global State Machine
 
 ## Task Executor State Machine
 
@@ -20,11 +20,12 @@ sample text
 
 | State name  | Description |
 | ------------- | ------------- |
-| Idle State  | Content Cell  |
-| Convert Data State  | Content Cell  |
-| Task Select State  | Content Cell  |
-| Task Execution State  | Content Cell  |
-| Error State  | Content Cell  |
+| Idle State  | The program does nothing and waits for a task to be received.  |
+| Convert Data State  | Converts ROS task messages to tasks actions |
+| Task Select State  | Selects a single task from the list of task  |
+| Task Execution State  | Executed the selected task from the list of task  |
+| Error State  | Handle error occurred while executing a task  |
+| Emergency State  | Stop all operation when the e-stop button is pressed.  |
 
 
 | Transition name  | Description |
