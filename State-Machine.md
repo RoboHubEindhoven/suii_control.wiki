@@ -28,12 +28,12 @@ The task execution state machine handles the sequential execution process. This 
 
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_task_executor_sm.draw.o.png)
 
-| State name  | Description |
-| ------------- | ------------- |
-| Idle State  | The program does nothing and waits for a task to be received.  |
+| State name        | Description       |
+| -------------------------- | ----------------- |
+| Idle State          | The program does nothing and waits for a task to be received.  |
 | Convert Data State  | Converts ROS task messages to tasks actions |
-| Task Select State  | Selects a single task from the list of task  |
-| Task Execution State  | Executed the selected task from the list of task  |
+| Task Select State   | Selects a single task from the list of task  |
+| Task Execution State  | Execute the selected task from the list of task. Execution is done by calling the navigation manager component to execute a navigation task or object manipulation component to execute a manipulation task.  |
 | Error State  | Handle error occurred while executing a task  |
 | Emergency State  | Stop all operation when the e-stop button is pressed.  |
 
