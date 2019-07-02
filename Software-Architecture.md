@@ -1,4 +1,5 @@
 ## Software Components
+The system software is designed with a high level of abstraction taken into account. The software is divided into components so they can be loosely coupled to each other. bellow is a diagram to illustrate how this components interact with each other via interfaces.
 
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_manipulation_v2.png)
 
@@ -37,15 +38,15 @@ This component controls the UR3 robotic arm. It receives a pick, place, scan or 
 
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/package_dependencies.png)
 
-The package’s contents:
-1. **suii_protocol**
+This package comprises four main components:
+### suii_protocol
 - All the enums (which ID’s corresponds with what)
 - Generate dictionaries for the enums + for the locations with instance IDs
-2. **suii_mux_manager_comm**
-- Our defined classes to share between Task Manager and Mux 
-- YAML handler (because it is also shared)
-3. **suii_task_manager**
-- Converter to convert RefBox ROS msg to our own classes (the ones in suii_mux_manager_comm)
+### suii_mux_manager_comm
+- A group of defined classes shared used by the Task Manager and the Task Executor 
+- YAML handler to read configuration files
+### suii_task_manager
+- Converter to convert RefBox ROS msg to custom classes
 - TaskManager: optimizes and organizes task lists
-4. **suii_task_executor** 
+### suii_task_executor 
 - TaskExecutor: makes service calls to other components to execute the tasks
