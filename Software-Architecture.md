@@ -3,6 +3,10 @@ The system software is designed with a high level of abstraction taken into acco
 
 ![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_manipulation_v2.png)
 
+Bellow is a Sequence diagram to illustrate the behavioral interaction of the various components.
+
+![](https://github.com/RoboHubEindhoven/suii_control/blob/master/resources/img/suii_seq_diagram.png)
+
 ### Mission Planner Comm
 
 This component describes all the data-types and custom messages used to create custom missions. This component  is python and C++ compatible. Click [here](https://github.com/RoboHubEindhoven/mission_planner_comm) for more information on this component.
